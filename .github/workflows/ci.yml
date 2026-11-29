@@ -16,7 +16,7 @@ concurrency:
 jobs:
   kit-mirror:
     # Alondra1Kit is shared with alondra1-mac (canonical copy). The mirror here must be identical.
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux]
     steps:
       - uses: actions/checkout@v4
       - name: Compare with alondra1-mac/Alondra1Kit (main)
@@ -30,7 +30,7 @@ jobs:
           fi
 
   kit-tests:
-    runs-on: macos-15
+    runs-on: [self-hosted, macOS]
     steps:
       - uses: actions/checkout@v4
       - name: Swift Testing (macOS host)
@@ -43,7 +43,7 @@ jobs:
           xcodebuild test -scheme Alondra1Kit-Package -destination 'platform=iOS Simulator,name=iPhone 16 Pro' 2>&1 | xcbeautify --renderer github-actions
 
   build-and-test:
-    runs-on: macos-15
+    runs-on: [self-hosted, macOS]
     steps:
       - uses: actions/checkout@v4
       - name: Tools
@@ -82,7 +82,7 @@ jobs:
     # Real screenshots from the running app (XCUITest on the simulator), committed to docs/screenshots/iphone.
     needs: build-and-test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.actor != 'github-actions[bot]'
-    runs-on: macos-15
+    runs-on: [self-hosted, macOS]
     permissions:
       contents: write
     steps:
@@ -105,7 +105,7 @@ jobs:
           path: docs/screenshots/iphone
 
   docs-links:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux]
     steps:
       - uses: actions/checkout@v4
       - name: Check relative links in Markdown
@@ -115,7 +115,7 @@ jobs:
           fail: true
 
   secrets-scan:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux]
     steps:
       - uses: actions/checkout@v4
         with:
