@@ -15,7 +15,7 @@ for spec in "small:iPhone SE (3rd generation)" "large:iPhone 16 Pro Max"; do
   xcrun simctl status_bar "$name" override --time "09:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
   TEST_RUNNER_SCREENSHOT_DIR="$OUT" TEST_RUNNER_SCREENSHOT_DEVICE="$key" \
     xcodebuild test -project Alondra1.xcodeproj -scheme Alondra1 -destination "platform=iOS Simulator,name=$name" \
-      -only-testing:Alondra1UITests/Alondra1UITests/testScreenshots -derivedDataPath build/shots CODE_SIGNING_ALLOWED=NO \
+      -only-testing:Alondra1UITests/Alondra1UITests/testScreenshots -retry-tests-on-failure -test-iterations 4 -derivedDataPath build/shots CODE_SIGNING_ALLOWED=NO \
       2>&1 | (if command -v xcbeautify >/dev/null; then xcbeautify ${GITHUB_ACTIONS:+--renderer github-actions}; else cat; fi)
 done
 scripts/screenshot-index.sh

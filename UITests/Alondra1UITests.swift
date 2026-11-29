@@ -91,6 +91,9 @@ final class Alondra1UITests: XCTestCase {
         ]
         for theme in ["light", "dark"] {
             for (name, tab, select) in shots {
+                let target = dir.map { URL(fileURLWithPath: $0).appendingPathComponent(theme).appendingPathComponent("\(device)-\(name).png") }
+                // A retry after a simulator flake continues where the previous attempt stopped.
+                if let target, FileManager.default.fileExists(atPath: target.path) { continue }
                 let app = launch(theme: theme, tab: tab, select: select, extra: ["ALONDRA1_QUERY": "pass"])
                 _ = app.wait(for: .runningForeground, timeout: 5)
                 Thread.sleep(forTimeInterval: name.contains("editor") ? 5 : 2)
@@ -99,12 +102,12 @@ final class Alondra1UITests: XCTestCase {
                 attachment.name = "\(theme)/\(device)-\(name)"
                 attachment.lifetime = .keepAlways
                 add(attachment)
-                if let dir {
-                    let url = URL(fileURLWithPath: dir).appendingPathComponent(theme).appendingPathComponent("\(device)-\(name).png")
+                if let url = target {
                     try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
                     try png.write(to: url)
                 }
                 app.terminate()
+                Thread.sleep(forTimeInterval: 1) // let the simulator settle before the next launch
             }
         }
     }
