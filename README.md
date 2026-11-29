@@ -1,34 +1,52 @@
 <p align="center"><img src="docs/images/alondra1-logo-512.png" alt="Alondra1 logo" width="128"></p>
 
-# Alondra1 for iPhone (iOS)
+# Alondra1 for iPhone (DEV)
 
 [![ci](https://github.com/alondrauno/alondra1-iphone/actions/workflows/ci.yml/badge.svg)](https://github.com/alondrauno/alondra1-iphone/actions/workflows/ci.yml)
 
-Planned iPhone (iOS) client of Alondra1 ([spec §11](https://github.com/alondrauno/alondra1-backend/blob/main/docs/BACKEND_SPEC.md#11-client-requirements)). **Nothing is implemented yet.**
+Native iPhone client of Alondra1 with the layout of the Android app: My Day, Planned (list and calendar), Lists and
+Notes tabs, a module switcher for Mail, Calendar and Contacts, Search, Tags, Settings and Plan for me; local first with
+optional Cloud Sync. **Development and test version only**: no production deployment, no App Store or TestFlight.
 
-## Scope
+Screenshots: [docs/screenshots/iphone/INDEX.md](docs/screenshots/iphone/INDEX.md) (generated from the running app by
+the UI tests in CI).
 
-Local tasks and portable settings in SQLite (GRDB or Core Data, to be chosen) with an outbox, email-code sign-in, Personal/Family/Organization space selection, and sync against the same API contract and fixtures as Windows. Credentials go to the Keychain; background sync uses BackgroundTasks (best effort, not guaranteed). The mail, calendar, and organizer integrations of the Windows app are not part of this scope.
+## Status
 
-Details: [docs/CLIENT-REQUIREMENTS.md](docs/CLIENT-REQUIREMENTS.md).
+See [docs/FEATURE-MAP.md](docs/FEATURE-MAP.md) (parity with Android and Windows) and
+[docs/DELIVERY-NOTES.md](docs/DELIVERY-NOTES.md) (evidence, gaps and blockers). Mail and provider accounts are not
+available on Apple yet (owner decision required).
 
-## Getting started
+## Quick start
 
-When the project is created, put the Xcode project or workspace at the repository root here. Expected commands:
+Requirements: Xcode 16 or later with an iOS 17+ simulator, and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
 ```sh
-xcodebuild test -scheme Alondra1 -destination 'platform=iOS Simulator,name=iPhone 16'
+brew install xcodegen
+xcodegen generate                      # creates Alondra1.xcodeproj (not committed)
+open Alondra1.xcodeproj                # run the Alondra1 scheme on a simulator
+xcodebuild test -project Alondra1.xcodeproj -scheme Alondra1 -destination 'platform=iOS Simulator,name=iPhone 16 Pro'
+cd Alondra1Kit && swift test           # core unit tests (also runs on a Mac without Xcode)
 ```
 
-Cloud settings for development (API base URL and so on) go in a local `.env` copied from [.env.example](.env.example); never commit it or any credentials.
+Details: [docs/DEV-SETUP.md](docs/DEV-SETUP.md).
 
-## CI
+## Documentation
 
-The [`ci`](.github/workflows/ci.yml) workflow checks Markdown links and scans for secrets on every push and pull request. Its build job starts automatically once the project files exist (it is skipped until then).
+[Architecture](docs/ARCHITECTURE.md) · [Feature map](docs/FEATURE-MAP.md) · [UI design](docs/UI-DESIGN.md) ·
+[Development setup](docs/DEV-SETUP.md) · [Testing](docs/TESTING.md) · [Delivery notes](docs/DELIVERY-NOTES.md) ·
+[Screenshots](docs/SCREENSHOTS.md) · [Client requirements](docs/CLIENT-REQUIREMENTS.md)
+
+## Shared code
+
+`Alondra1Kit/` is a mirror of [alondra1-mac](https://github.com/alondrauno/alondra1-mac)'s canonical copy; CI fails
+when they differ. Change it there and run `scripts/sync-kit.sh`.
 
 ## Related repositories
 
-[alondra1-backend](https://github.com/alondrauno/alondra1-backend) (cloud API and contract) · [alondra1-windows](https://github.com/alondrauno/alondra1-windows) (reference client) · [alondra1-www](https://github.com/alondrauno/alondra1-www)
+[alondra1-mac](https://github.com/alondrauno/alondra1-mac) · [alondra1-android](https://github.com/alondrauno/alondra1-android) (reference client) ·
+[alondra1-windows](https://github.com/alondrauno/alondra1-windows) · [alondra1-backend](https://github.com/alondrauno/alondra1-backend) (API and contract) ·
+[alondra1-www](https://github.com/alondrauno/alondra1-www)
 
 ## License
 

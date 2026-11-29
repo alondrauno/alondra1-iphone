@@ -1,0 +1,80 @@
+# Xcode project spec (XcodeGen). The .xcodeproj is generated: `xcodegen generate` (CI does this on every run).
+name: Alondra1
+options:
+  bundleIdPrefix: com.alondra1
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+packages:
+  Alondra1Kit:
+    path: Alondra1Kit
+targets:
+  Alondra1:
+    type: application
+    platform: iOS
+    sources:
+      - App
+    resources:
+      - App/Assets.xcassets
+    dependencies:
+      - package: Alondra1Kit
+        product: Alondra1Kit
+      - package: Alondra1Kit
+        product: Alondra1UI
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Alondra1 Dev
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        NSContactsUsageDescription: Alondra1 shows and edits the contacts on this iPhone. They stay in Contacts and are never uploaded.
+        NSPhotoLibraryAddUsageDescription: Alondra1 saves pictures from your notes only when you ask.
+        ITSAppUsesNonExemptEncryption: false
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [com.alondra1.ios.dev.sync]
+        CFBundleURLTypes:
+          - CFBundleURLName: com.alondra1.links
+            CFBundleURLSchemes: [alondra1]
+        Alondra1Environment: dev
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.alondra1.ios.dev
+        PRODUCT_NAME: Alondra1
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_PREVIEWS: YES
+  Alondra1UITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+    dependencies:
+      - target: Alondra1
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.alondra1.ios.dev.uitests
+        TEST_TARGET_NAME: Alondra1
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Alondra1:
+    build:
+      targets:
+        Alondra1: all
+        Alondra1UITests: [test]
+    test:
+      targets:
+        - Alondra1UITests
+        - package: Alondra1Kit/Alondra1KitTests
+      gatherCoverageData: false
