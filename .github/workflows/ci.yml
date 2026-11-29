@@ -88,7 +88,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Generate
-        run: scripts/screenshots.sh
+        run: |
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+          scripts/screenshots.sh
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
