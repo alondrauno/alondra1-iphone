@@ -18,7 +18,7 @@ jobs:
     # Alondra1Kit is shared with alondra1-mac (canonical copy). The mirror here must be identical.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Compare with alondra1-mac/Alondra1Kit (main)
         run: |
           git clone --depth 1 https://github.com/alondrauno/alondra1-mac.git /tmp/mac
@@ -32,7 +32,7 @@ jobs:
   kit-tests:
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Swift Testing (macOS host)
         working-directory: Alondra1Kit
         run: swift test 2>&1 | tee /tmp/kit-tests.log
@@ -45,7 +45,7 @@ jobs:
   build-and-test:
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Tools
         run: |
           xcodebuild -version
@@ -86,7 +86,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Generate
         run: |
           brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
@@ -107,7 +107,7 @@ jobs:
   docs-links:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check relative links in Markdown
         uses: lycheeverse/lychee-action@v2
         with:
@@ -117,7 +117,7 @@ jobs:
   secrets-scan:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       # gitleaks CLI (MIT), pinned and checksum-verified. The gitleaks GitHub Action needs a paid license for
