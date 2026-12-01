@@ -69,7 +69,7 @@ jobs:
         run: |
           app="$(find build/dd/Build/Products -name 'Alondra1.app' -path '*iphonesimulator*' | head -1)"
           [ -n "$app" ] && ditto -c -k --keepParent "$app" build/Alondra1-Dev-iOS-Simulator.zip || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: ios-dev-build
@@ -99,7 +99,7 @@ jobs:
           if git diff --cached --quiet; then echo "No screenshot changes"; exit 0; fi
           git commit -m "Screenshots: regenerate iPhone set from ${GITHUB_SHA::7} [skip ci]"
           git push origin HEAD:main
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: iphone-screenshots
           path: docs/screenshots/iphone
